@@ -1,25 +1,62 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=24 format=3]
 
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/walker_look.gd" id="2_look"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_adventurers/Rogue.glb" id="3_rogue"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/watertower.gltf" id="4_tower"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/building_C.gltf" id="5_c"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/building_E.gltf" id="6_e"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/building_A.gltf" id="7_a"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/building_H.gltf" id="8_h"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/building_F.gltf" id="9_f"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/bench.gltf" id="10_bench"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/bush.gltf" id="11_bush"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/streetlight.gltf" id="12_light"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_city_builder/car_taxi.gltf" id="13_taxi"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Success1.wav" id="14_win"]
+
+[sub_resource type="ProceduralSkyMaterial" id="S1"]
+sky_top_color = Color(0.32, 0.5, 0.82, 1)
+sky_horizon_color = Color(0.72, 0.8, 0.9, 1)
+ground_bottom_color = Color(0.3, 0.3, 0.34, 1)
+ground_horizon_color = Color(0.72, 0.8, 0.9, 1)
+[sub_resource type="Sky" id="S2"]
+sky_material = SubResource("S1")
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
-
+background_mode = 2
+sky = SubResource("S2")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 3
+tonemap_white = 6.0
+adjustment_enabled = true
+adjustment_saturation = 1.15
+adjustment_contrast = 1.08
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.5
+fog_enabled = true
+fog_light_color = Color(0.75, 0.82, 0.92, 1)
+fog_density = 0.003
+[sub_resource type="StandardMaterial3D" id="R5"]
+albedo_color = Color(0.44, 0.46, 0.5, 1)
+roughness = 0.9
 [sub_resource type="BoxMesh" id="R2"]
-size = Vector3(10, 0.2, 10)
+material = SubResource("R5")
+size = Vector3(18, 0.2, 14)
 [sub_resource type="BoxShape3D" id="R3"]
-size = Vector3(10, 0.2, 10)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(1, 1, 1)
+size = Vector3(18, 0.2, 14)
 
 [node name="Follow" type="Node3D"]
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-42, 38, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.2
+shadow_enabled = true
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
 [node name="RigEye" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
+transform = Transform3D(1, 0, 0, 0, 0.906, 0.423, 0, -0.423, 0.906, 0, 3.6, 6.2)
 current = true
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -27,6 +64,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 mesh = SubResource("R2")
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
-[node name="CrossMark" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("R4")
+[node name="CrossMark" parent="." instance=ExtResource("4_tower")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 2.2, 0, -0.6)
+[node name="Walker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 1.6)
+script = ExtResource("2_look")
+[node name="Rogue" parent="Walker" instance=ExtResource("3_rogue")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+[node name="Block" type="Node3D" parent="."]
+[node name="C" parent="Block" instance=ExtResource("5_c")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -6.4, 0, -4.4)
+[node name="E" parent="Block" instance=ExtResource("6_e")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -3.2, 0, -4.4)
+[node name="A" parent="Block" instance=ExtResource("7_a")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, -4.4)
+[node name="H" parent="Block" instance=ExtResource("8_h")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 3.2, 0, -4.4)
+[node name="F" parent="Block" instance=ExtResource("9_f")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 6.4, 0, -4.4)
+[node name="Bench" parent="Block" instance=ExtResource("10_bench")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.6, 0, -1.6)
+[node name="Bush" parent="Block" instance=ExtResource("11_bush")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -3.8, 0, -1.6)
+[node name="Bush2" parent="Block" instance=ExtResource("11_bush")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 3.9, 0, 1.2)
+[node name="Light" parent="Block" instance=ExtResource("12_light")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -4.4, 0, 2.6)
+[node name="Taxi" parent="Block" instance=ExtResource("13_taxi")]
+transform = Transform3D(0, 0, -1.8, 0, 1.8, 0, 1.8, 0, 0, 3.4, 0.13, 3.2)
+[node name="Arrive" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_win")
+volume_db = -14.0
+autoplay = true
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("1_hud")
+title = "Across the street"
+hint = "Follow-on scene: build the next block here"

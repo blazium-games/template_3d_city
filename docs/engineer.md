@@ -9,7 +9,9 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 - scenes/opener.tscn is the main scene. The layout lives here so the editor is not empty.
 - scenes/cross.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
-- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene and shows feedback when a rule rejects or changes.
+- scripts/street_art.gd, scripts/walker_look.gd, scripts/feel.gd, and scripts/hud.gd are the look, sound, and HUD. They hold no rules.
+- assets/ holds the CC0 art, sounds, and font. assets/CREDITS.md lists every file.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.
@@ -38,7 +40,7 @@ This host only exposes tools from res://mcp/register.gd:
 - read_city reads the live rules on /root/Opener. If the scene is not running, the tool returns scene_down.
 - reset_city resets those live rules.
 - set_halt pauses through BootGuard. Pass halted, or omit it to toggle.
-- exercise_city calls one rule function. Pass action and an args array. Actions: block_widths, scale_accepted. Names that start with an underscore are rejected. This is not eval.
+- exercise_city calls one rule function. Pass action and an args array. Actions: block_widths, scale_accepted, curb_open, open_bar, may_cross. Names that start with an underscore are rejected. This is not eval.
 - starter_brief is a prompt with this same guidance.
 
 .cursor/mcp.json points Cursor at both hosts when this folder is the workspace.
